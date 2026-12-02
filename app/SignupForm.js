@@ -58,7 +58,14 @@ export default function SignupForm({ variant }) {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { username, full_name: fullName, address } },
+        options: {
+          data: {
+            username,
+            full_name: fullName,
+            address,
+            ...(variant === 'member' ? { signup_source: 'test1' } : {}),
+          },
+        },
       })
 
       if (error) {
