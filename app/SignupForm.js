@@ -104,7 +104,7 @@ export default function SignupForm({ variant }) {
                 {hint && <small id={name + '-hint'}>{hint}</small>}
               </div>
             )
-          })
+          })}
           <button type="submit">{submitting ? '가입 중…' : '가입하기'}</button>
         </fieldset>
       </form>
